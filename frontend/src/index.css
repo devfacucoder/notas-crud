@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   TARJETA BASE (.cyber-card)
+   ========================================================================== */
+
+body{
+  background-color: #05070a;
+}
+.cyber-card {
+  width: 100%;
+  min-height: 200px;
+  background-color: #0d0f12;
+  color: #00ffcc;
+  border: 1px solid #00ffcc;
+  clip-path: polygon(
+    0 0, 
+    calc(100% - 15px) 0, 
+    100% 15px, 
+    100% 100%, 
+    15px 100%, 
+    0 calc(100% - 15px)
+  );
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 0 10px rgba(0, 255, 204, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  font-family: 'Courier New', Courier, monospace;
+  position: relative;
+}
+
+.cyber-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Título */
+.cyber-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #00ffcc;
+  margin: 0 0 8px 0;
+  text-shadow: 0 0 5px rgba(0, 255, 204, 0.6);
+}
+
+/* Contenido */
+.cyber-text {
+ color: #a3e6dc;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+  word-break: break-word;
+
+  /* Truncado multilínea */
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* Número máximo de líneas a mostrar antes de cortar */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Footer / Metadata */
+.cyber-footer {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px dashed rgba(0, 255, 204, 0.3);
+  padding-top: 12px;
+}
+
+/* Fechas */
+.cyber-timestamp {
+  font-size: 0.75rem;
+  color: #33ff99;
+  letter-spacing: 1px;
+}
+
+.cyber-timestamp p {
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* Botones y Acciones */
+.cyber-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cyber-btn {
+  background: transparent;
+  border: 1px solid #00ffcc;
+  color: #00ffcc;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+}
+
+.cyber-btn-edit:hover {
+  background: #00ffcc;
+  color: #0d0f12;
+  box-shadow: 0 0 10px #00ffcc;
+}
+
+.cyber-btn-delete {
+  border-color: #ff0055;
+  color: #ff0055;
+}
+
+.cyber-btn-delete:hover {
+  background: #ff0055;
+  color: #ffffff;
+  box-shadow: 0 0 10px #ff0055;
+}
+
+/* ==========================================================================
+   GRILLA (Afecta SOLO a las tarjetas del feed, NO al modal)
+   ========================================================================== */
+@media (min-width: 640px) {
+  .cyber-card:not(.cyber-modal) {
+    width: calc(50% - 12px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cyber-card:not(.cyber-modal) {
+    width: calc(33.33% - 16px);
+  }
+}
+
+/* ==========================================================================
+   MODAL Y OVERLAY
+   ========================================================================== */
+.cyber-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  padding: 16px;
+}
+
+.cyber-modal {
+  width: 100% !important;
+  max-width: 500px !important;
+  min-height: auto;
+  background-color: #0d0f12;
+  border-color: #00ffcc;
+  box-shadow: 0 0 25px rgba(0, 255, 204, 0.25);
+  position: relative;
+  clip-path: polygon(
+    0 0, 
+    calc(100% - 20px) 0, 
+    100% 20px, 
+    100% 100%, 
+    20px 100%, 
+    0 calc(100% - 20px)
+  );
+}
+
+.cyber-modal:hover {
+  transform: none;
+}
+
+.cyber-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  color: #ff0055;
+  font-size: 1.2rem;
+  font-family: 'Courier New', Courier, monospace;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cyber-close-btn:hover {
+  color: #ffffff;
+  text-shadow: 0 0 8px #ff0055;
+}
+
+/* Formulario e Inputs */
+.cyber-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.cyber-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cyber-label {
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  color: #a3e6dc;
+  font-weight: 600;
+}
+
+.cyber-input {
+  width: 100%;
+  background-color: #050608;
+  border: 1px solid rgba(0, 255, 204, 0.4);
+  color: #00ffcc;
+  padding: 10px 12px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+
+.cyber-input::placeholder {
+  color: rgba(0, 255, 204, 0.3);
+}
+
+.cyber-input:focus {
+  border-color: #00ffcc;
+  box-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+}
+
+.cyber-textarea {
+  resize: none;
+}
+
+.cyber-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/*header*/
+.cyber-header {
+  width: 100%;
+  padding: 16px 24px;
+  background-color: #0d0f12;
+  border-bottom: 1px solid #00ffcc;
+  box-shadow: 0 4px 15px rgba(0, 255, 204, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+  position: relative;
+  /* Detalle de esquina cortada en la parte inferior derecha */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+
+/* Marca e Isologotipo */
+.cyber-header-brand {
+  display: flex;
+  align-items: center;
+}
+
+.cyber-header-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #00ffcc;
+  text-shadow: 0 0 8px rgba(0, 255, 204, 0.6);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cyber-version {
+  font-size: 0.75rem;
+  color: #ff0055;
+  text-shadow: 0 0 5px rgba(255, 0, 85, 0.5);
+}
+
+/* Estado del sistema (Right side) */
+.cyber-header-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(0, 255, 204, 0.3);
+  padding: 4px 10px;
+  background: rgba(0, 255, 204, 0.05);
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+}
+
+.cyber-status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #00ffcc;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #00ffcc;
+  animation: pulse-cyber 1.8s infinite;
+}
+
+.cyber-status-text {
+  font-size: 0.75rem;
+  color: #a3e6dc;
+  letter-spacing: 1px;
+}
+
+/* Animación de parpadeo para el indicador de estado */
+@keyframes pulse-cyber {
+  0% {
+    opacity: 1;
+    box-shadow: 0 0 8px #00ffcc;
+  }
+  50% {
+    opacity: 0.3;
+    box-shadow: 0 0 2px #00ffcc;
+  }
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 8px #00ffcc;
+  }
+}
